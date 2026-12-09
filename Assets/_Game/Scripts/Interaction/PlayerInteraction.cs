@@ -21,6 +21,11 @@ public sealed class PlayerInteraction : MonoBehaviour
     private InputAction interactAction;
     private bool interactionEnabled = true;
 
+    public bool GameplayInputEnabled => isActiveAndEnabled && interactionEnabled && Application.isFocused &&
+        Cursor.lockState == CursorLockMode.Locked;
+
+    public Vector3 ViewOrigin => cameraTransform != null ? cameraTransform.position : transform.position;
+
     private void Awake()
     {
         playerRoot = transform;
@@ -58,8 +63,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     private void LateUpdate()
     {
         // The player controller updates its view and cursor state in Update.
-        if (!interactionEnabled || !Application.isFocused || Cursor.lockState != CursorLockMode.Locked ||
-            cameraTransform == null || !viewCamera.isActiveAndEnabled || interactAction == null ||
+        if (!GameplayInputEnabled || viewCamera == null || !viewCamera.isActiveAndEnabled || interactAction == null ||
             !TryGetTarget(out MonoBehaviour targetComponent, out IInteractable target) ||
             !target.CanInteract(this))
         {
@@ -88,7 +92,7 @@ public sealed class PlayerInteraction : MonoBehaviour
         targetComponent = null;
         target = null;
         Ray ray = new Ray(cameraTransform.position, viewCamera.ViewportPointToRay(ViewportCenter).direction);
-        Collider hit = FindFirstExternalCollider(ray);
+        Collider hit = FindFirstExternalCollider(ray, interactionDistance);
         if (hit == null || (interactableLayers.value & (1 << hit.gameObject.layer)) == 0)
             return false;
 
@@ -107,9 +111,19 @@ public sealed class PlayerInteraction : MonoBehaviour
         return false;
     }
 
-    private Collider FindFirstExternalCollider(Ray ray)
+    public bool HasClearLineOfSight(Vector3 destination, Transform targetRoot)
     {
-        if (!Physics.Raycast(ray, out RaycastHit first, interactionDistance, Physics.AllLayers, QueryTriggerInteraction.Ignore))
+        if (viewCamera == null || !viewCamera.isActiveAndEnabled || targetRoot == null)
+            return false;
+
+        Vector3 offset = destination - ViewOrigin;
+        Collider hit = FindFirstExternalCollider(new Ray(ViewOrigin, offset), offset.magnitude);
+        return hit == null || hit.transform.IsChildOf(targetRoot);
+    }
+
+    private Collider FindFirstExternalCollider(Ray ray, float distance)
+    {
+        if (!Physics.Raycast(ray, out RaycastHit first, distance, Physics.AllLayers, QueryTriggerInteraction.Ignore))
             return null;
 
         if (!first.collider.transform.IsChildOf(playerRoot))
@@ -117,7 +131,7 @@ public sealed class PlayerInteraction : MonoBehaviour
 
         // A self hit requires checking the remaining hits. NonAlloc results are unordered.
         int count;
-        while ((count = Physics.RaycastNonAlloc(ray, hitBuffer, interactionDistance, Physics.AllLayers,
+        while ((count = Physics.RaycastNonAlloc(ray, hitBuffer, distance, Physics.AllLayers,
                    QueryTriggerInteraction.Ignore)) == hitBuffer.Length)
         {
             Array.Resize(ref hitBuffer, hitBuffer.Length * 2);
