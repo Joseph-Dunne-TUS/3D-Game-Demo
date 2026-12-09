@@ -1038,6 +1038,82 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "MedicalEquipment",
+            "id": "ca4fe0dc-441a-48ef-a1d4-107e32356c87",
+            "actions": [
+                {
+                    "name": "ToggleScanner",
+                    "type": "Button",
+                    "id": "38437ac4-6737-46b2-a0f9-138fe24924d7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Scan",
+                    "type": "Button",
+                    "id": "60891ec7-0401-4a56-a498-5d22d07e59be",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "c96b740a-5823-40c9-92a1-ef5b339e549b",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToggleScanner",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "536705af-dd5a-4dfc-b770-df75971b1ae6",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Scan",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Exploration",
+            "id": "41dcdf2a-bdb6-4e27-ac4b-59e7632eafb4",
+            "actions": [
+                {
+                    "name": "Heal",
+                    "type": "Button",
+                    "id": "c1b2b516-84bb-48fd-81bf-ab0e43f011af",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "dd1ee358-8a77-47d2-bf54-3445db1e7a99",
+                    "path": "<Keyboard>/h",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Heal",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [

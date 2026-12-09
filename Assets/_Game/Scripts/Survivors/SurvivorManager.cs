@@ -29,6 +29,7 @@ public sealed class SurvivorManager : MonoBehaviour
 {
     [SerializeField] private SurvivorNPC survivorPrefab = null;
     [SerializeField] private SurvivorData[] startingProfiles = Array.Empty<SurvivorData>();
+    [SerializeField] private bool startBatchAutomatically = true;
     [SerializeField] private Transform npcRoot = null;
     [SerializeField] private Transform survivorSpawnPoint = null;
     [SerializeField] private Transform inspectionPoint = null;
@@ -44,6 +45,7 @@ public sealed class SurvivorManager : MonoBehaviour
     private InputAction admitAction;
     private InputAction rejectAction;
     private bool batchRunning;
+    private bool processingEnded;
     private float nextArrival;
 
     public SurvivorNPC ActiveSurvivor { get; private set; }
@@ -64,7 +66,7 @@ public sealed class SurvivorManager : MonoBehaviour
 
     private void Start()
     {
-        if (!batchRunning && !StartConfiguredBatch())
+        if (startBatchAutomatically && !batchRunning && !StartConfiguredBatch())
             Debug.LogWarning("Survivor Manager could not start its configured batch. Check profiles, scene references and actions.", this);
     }
 
@@ -82,7 +84,7 @@ public sealed class SurvivorManager : MonoBehaviour
 
     public bool StartBatch(IReadOnlyList<SurvivorData> profiles)
     {
-        if (batchRunning || profiles == null || profiles.Count == 0 || !IsConfigured())
+        if (processingEnded || batchRunning || profiles == null || profiles.Count == 0 || !IsConfigured())
             return false;
 
         SurvivorData[] nextBatch = new SurvivorData[profiles.Count];
@@ -106,6 +108,14 @@ public sealed class SurvivorManager : MonoBehaviour
     private bool IsConfigured() => isActiveAndEnabled && survivorPrefab != null && npcRoot != null &&
         inspectionPoint != null && player != null && inspectionUI != null && admitAction != null && rejectAction != null;
 
+    public void StopProcessing()
+    {
+        processingEnded = true;
+        batchRunning = false;
+        RemoveActiveSurvivor();
+        inspectionUI.ResetBatch();
+    }
+
     private void LateUpdate()
     {
         if (!batchRunning)
@@ -120,7 +130,7 @@ public sealed class SurvivorManager : MonoBehaviour
         }
 
         bool canReach = CanReach(ActiveSurvivor);
-        inspectionUI.SetInspectionVisible(canReach);
+        inspectionUI.SetInspectionVisible(canReach && player.InteractionEnabled);
         if (!canReach || !player.GameplayInputEnabled)
             return;
 
@@ -173,7 +183,7 @@ public sealed class SurvivorManager : MonoBehaviour
         }
 
         SurvivorProcessed?.Invoke(result);
-        if (completed)
+        if (completed && !processingEnded)
             BatchCompleted?.Invoke(result.TotalProcessed, result.CorrectDecisions);
     }
 

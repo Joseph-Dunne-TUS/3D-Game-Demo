@@ -12,6 +12,7 @@ public sealed class SurvivorNPC : MonoBehaviour
 
     public SurvivorData Profile { get; private set; }
     public int Health { get; private set; }
+    public float? MeasuredTemperature { get; private set; }
     public bool IsProcessed { get; private set; }
     public bool IsAvailable => isActiveAndEnabled && Profile != null && !IsProcessed;
     public Vector3 ProcessingPosition => processingTarget != null ? processingTarget.position : transform.position;
@@ -23,6 +24,7 @@ public sealed class SurvivorNPC : MonoBehaviour
         Profile = profile;
         Health = profile != null ? profile.StartingHealth : 0;
         IsProcessed = false;
+        MeasuredTemperature = null;
         examinedRegions = 0;
         foreach (ExaminationPoint point in examinationPoints)
             point.RefreshIndicators();
@@ -44,6 +46,20 @@ public sealed class SurvivorNPC : MonoBehaviour
     }
 
     public bool IsExamined(BodyRegion region) => (examinedRegions & (1 << (int)region)) != 0;
+
+    internal bool TryMeasureTemperature()
+    {
+        if (!IsAvailable)
+            return false;
+
+        if (!MeasuredTemperature.HasValue)
+        {
+            MeasuredTemperature = Profile.Temperature;
+            ExaminationChanged?.Invoke();
+        }
+
+        return true;
+    }
 
     public bool IsSymptomVisible(BodyRegion region, SymptomType symptom) =>
         IsExamined(region) && Profile != null && Profile.HasSymptom(region, symptom);

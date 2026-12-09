@@ -21,6 +21,8 @@ public sealed class PlayerInteraction : MonoBehaviour
     private InputAction interactAction;
     private bool interactionEnabled = true;
 
+    public bool InteractionEnabled => interactionEnabled;
+
     public bool GameplayInputEnabled => isActiveAndEnabled && interactionEnabled && Application.isFocused &&
         Cursor.lockState == CursorLockMode.Locked;
 
@@ -91,8 +93,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     {
         targetComponent = null;
         target = null;
-        Ray ray = new Ray(cameraTransform.position, viewCamera.ViewportPointToRay(ViewportCenter).direction);
-        Collider hit = FindFirstExternalCollider(ray, interactionDistance);
+        Collider hit = RaycastFromView(interactionDistance);
         if (hit == null || (interactableLayers.value & (1 << hit.gameObject.layer)) == 0)
             return false;
 
@@ -119,6 +120,15 @@ public sealed class PlayerInteraction : MonoBehaviour
         Vector3 offset = destination - ViewOrigin;
         Collider hit = FindFirstExternalCollider(new Ray(ViewOrigin, offset), offset.magnitude);
         return hit == null || hit.transform.IsChildOf(targetRoot);
+    }
+
+    public Collider RaycastFromView(float distance)
+    {
+        if (viewCamera == null || !viewCamera.isActiveAndEnabled || distance <= 0f)
+            return null;
+
+        Ray ray = new Ray(ViewOrigin, viewCamera.ViewportPointToRay(ViewportCenter).direction);
+        return FindFirstExternalCollider(ray, distance);
     }
 
     private Collider FindFirstExternalCollider(Ray ray, float distance)

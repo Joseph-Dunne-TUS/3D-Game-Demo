@@ -10,6 +10,7 @@ public sealed class SurvivorInspectionUI : MonoBehaviour
     [SerializeField] private TMP_Text findings = null;
     [SerializeField] private TMP_Text feedback = null;
     [SerializeField] private TMP_Text batchComplete = null;
+    [SerializeField] private TMP_Text temperature = null;
 
     private static readonly BodyRegion[] Regions = (BodyRegion[])System.Enum.GetValues(typeof(BodyRegion));
     private readonly StringBuilder findingsText = new StringBuilder(240);
@@ -33,6 +34,8 @@ public sealed class SurvivorInspectionUI : MonoBehaviour
         }
 
         findings.text = findingsText.ToString();
+        if (temperature != null)
+            temperature.text = $"Temperature: {MedicalScannerUI.Reading(survivor.MeasuredTemperature)}";
     }
 
     public void SetInspectionVisible(bool visible)
@@ -57,11 +60,20 @@ public sealed class SurvivorInspectionUI : MonoBehaviour
         batchComplete.gameObject.SetActive(true);
     }
 
+    public void AppendCampImpact(int fundingDelta, int stabilityDelta, bool outbreak)
+    {
+        string prefix = outbreak ? "Outbreak · " : string.Empty;
+        string stability = stabilityDelta == 0 ? string.Empty : $" · {stabilityDelta:+0;-0} stability";
+        feedback.text = $"{prefix}{feedback.text}\n{fundingDelta:+0;-0;0} funding{stability}";
+    }
+
     public void ResetBatch()
     {
         SetInspectionVisible(false);
         feedback.gameObject.SetActive(false);
         batchComplete.gameObject.SetActive(false);
+        if (temperature != null)
+            temperature.text = "Temperature: Not scanned";
     }
 
     private void Update()

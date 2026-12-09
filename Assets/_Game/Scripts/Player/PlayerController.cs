@@ -28,8 +28,25 @@ public sealed class PlayerController : MonoBehaviour
     private bool movementInputEnabled = true;
     private bool cameraInputEnabled = true;
     private bool ownsCursorLock;
+    private int cursorChangedFrame = -1;
     private float pitch;
     private float verticalSpeed;
+
+    public bool MovementInputEnabled => movementInputEnabled;
+    public bool CameraInputEnabled => cameraInputEnabled;
+    public bool CursorChangedThisFrame => cursorChangedFrame == Time.frameCount;
+
+    public void SetCursorCaptured(bool captured)
+    {
+        cursorChangedFrame = Time.frameCount;
+        if (captured)
+            CaptureCursor();
+        else
+        {
+            ownsCursorLock = true;
+            ReleaseCursor();
+        }
+    }
 
     private void Awake()
     {
@@ -132,7 +149,7 @@ public sealed class PlayerController : MonoBehaviour
         if (!Application.isFocused)
             return false;
 
-        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+        if (cursorChangedFrame != Time.frameCount && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
         {
             ReleaseCursor();
             return false;
@@ -141,7 +158,7 @@ public sealed class PlayerController : MonoBehaviour
         if (Cursor.lockState == CursorLockMode.Locked)
             return true;
 
-        if (cameraInputEnabled && Mouse.current?.leftButton.wasPressedThisFrame == true)
+        if (cursorChangedFrame != Time.frameCount && cameraInputEnabled && Mouse.current?.leftButton.wasPressedThisFrame == true)
             CaptureCursor();
 
         return false;
@@ -155,6 +172,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void CaptureCursor()
     {
+        cursorChangedFrame = Time.frameCount;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         ownsCursorLock = true;
@@ -165,6 +183,7 @@ public sealed class PlayerController : MonoBehaviour
         if (!ownsCursorLock)
             return;
 
+        cursorChangedFrame = Time.frameCount;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         ownsCursorLock = false;
