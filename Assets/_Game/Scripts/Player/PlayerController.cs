@@ -31,6 +31,9 @@ public sealed class PlayerController : MonoBehaviour
     private int cursorChangedFrame = -1;
     private float pitch;
     private float verticalSpeed;
+    private Camera viewCamera;
+    private float defaultFieldOfView;
+    private float lookSensitivity;
 
     public bool MovementInputEnabled => movementInputEnabled;
     public bool CameraInputEnabled => cameraInputEnabled;
@@ -52,6 +55,9 @@ public sealed class PlayerController : MonoBehaviour
     {
         playerTransform = transform;
         characterController = GetComponent<CharacterController>();
+        viewCamera = cameraPivot != null ? cameraPivot.GetComponent<Camera>() : null;
+        if (viewCamera != null)
+            defaultFieldOfView = viewCamera.fieldOfView;
     }
 
     private void OnEnable()
@@ -78,6 +84,8 @@ public sealed class PlayerController : MonoBehaviour
         moveAction = CreateAction(move, "Move");
         lookAction = CreateAction(look, "Look");
         sprintAction = CreateAction(sprint, "Sprint");
+        SettingsManager.ControlsChanged += ApplyViewSettings;
+        ApplyViewSettings();
 
         if (Application.isFocused && cameraInputEnabled)
             CaptureCursor();
@@ -85,6 +93,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void OnDisable()
     {
+        SettingsManager.ControlsChanged -= ApplyViewSettings;
         ReleaseAction(ref moveAction);
         ReleaseAction(ref lookAction);
         ReleaseAction(ref sprintAction);
@@ -118,7 +127,7 @@ public sealed class PlayerController : MonoBehaviour
             return;
 
         // Pointer delta is displacement accumulated by the Input System this frame.
-        Vector2 lookDelta = lookAction.ReadValue<Vector2>() * mouseSensitivity;
+        Vector2 lookDelta = lookAction.ReadValue<Vector2>() * lookSensitivity;
         playerTransform.Rotate(Vector3.up, lookDelta.x, Space.World);
         pitch = Mathf.Clamp(pitch - lookDelta.y, -maxVerticalLookAngle, maxVerticalLookAngle);
         lookPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
@@ -149,19 +158,23 @@ public sealed class PlayerController : MonoBehaviour
         if (!Application.isFocused)
             return false;
 
-        if (cursorChangedFrame != Time.frameCount && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
-        {
-            ReleaseCursor();
+        if (CursorChangedThisFrame)
             return false;
-        }
 
         if (Cursor.lockState == CursorLockMode.Locked)
             return true;
 
-        if (cursorChangedFrame != Time.frameCount && cameraInputEnabled && Mouse.current?.leftButton.wasPressedThisFrame == true)
+        if (cameraInputEnabled && Mouse.current?.leftButton.wasPressedThisFrame == true)
             CaptureCursor();
 
         return false;
+    }
+
+    private void ApplyViewSettings()
+    {
+        lookSensitivity = mouseSensitivity * SettingsManager.MouseMultiplier;
+        if (viewCamera != null)
+            viewCamera.fieldOfView = SettingsManager.FieldOfView ?? defaultFieldOfView;
     }
 
     private void OnApplicationFocus(bool hasFocus)

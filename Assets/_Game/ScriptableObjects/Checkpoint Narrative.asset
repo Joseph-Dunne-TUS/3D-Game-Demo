@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43ef08ff8ee8fb74293844f84d1efd51, type: 3}
+  m_Name: Checkpoint Narrative
+  m_EditorClassIdentifier: Assembly-CSharp::NarrativeContent
+  sender: Humanitarian Response Network
+  displaySeconds: 10
+  days:
+  - title: Containment
+    opening: Checkpoint 07, you are cleared to begin screening. Keep the refugees safe and report any suspected infection.
+    completion: Good work completing your first shift. The research team is requesting additional funding. Every contribution brings us closer to a vaccine.
+  - title: Deterioration
+    opening: We've lost contact with the northern evacuation centre. Reports suggest the infection is changing.
+    completion: Some carriers are showing no visible injuries. Acquire a medical scanner before tomorrow's arrivals if funding permits.
+  - title: Last Hope
+    opening: This is our final day of emergency support. The researchers are close to a breakthrough. We need you to finish this.
+    completion: Checkpoint 07, today's screenings are complete. Return to the terminal to file your final report.
+  scannerOwnedCompletion: Some carriers are showing no visible injuries. Use your medical scanner during tomorrow's inspections.
+  researchComplete: We've done it. The experimental vaccine is ready. Complete your remaining duties and prepare the camp for distribution.
+  breach: Containment breach reported. Medical personnel are responding. Camp stability has been compromised.
+  victory:
+    title: A Second Chance
+    story: 'Against all odds, Checkpoint 07 remained operational.
+
+
+      The research team successfully completed the experimental vaccine. For the first time since the outbreak began, humanity has a reason to hope.
+
+
+      Your decisions saved lives. The fight is far from over, but today, humanity has a second chance.'
+  collapse:
+    title: Containment Lost
+    story: 'The camp could no longer contain the growing crisis.
+
+
+      As supplies dwindled and infection spread, the remaining refugees were forced to abandon their sanctuary.
+
+
+      Checkpoint 07 has fallen.'
+  unfinished:
+    title: Out of Time
+    story: 'Emergency support has been withdrawn.
+
+
+      Without sufficient funding, the research team was unable to complete the vaccine. The camp''s future remains uncertain.
+
+
+      Humanity''s search for a cure continues.'
+  casualty:
+    title: Another Casualty
+    story: 'You ventured beyond the protection of the checkpoint and never returned.
+
+
+      Without its quarantine officer, the camp has lost one of its last lines of defence.
+
+
+      Your story ends here.'

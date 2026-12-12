@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_06
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Jordan
+  displayName: Thomas Ward
   infected: 1
   startingHealth: 100
   temperature: 39.1
@@ -21,4 +21,5 @@ MonoBehaviour:
     symptom: 4
   - region: 1
     symptom: 5
-  dialogue: I haven't slept much.
+  dialogue: I've been moving between abandoned buildings for days. I thought I would never find another working checkpoint.
+  background: Delivery driver

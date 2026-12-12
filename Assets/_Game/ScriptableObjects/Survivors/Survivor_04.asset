@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_04
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Casey
+  displayName: Marcus Reed
   infected: 0
   startingHealth: 100
   temperature: 37
   symptoms:
   - region: 4
     symptom: 2
-  dialogue: The fence caught my jacket.
+  dialogue: I used to protect a supply convoy. We were separated when the infected attacked. I'm the only one who made it this far.
+  background: Former security officer

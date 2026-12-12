@@ -11,6 +11,7 @@ public sealed class CampHUD : MonoBehaviour
     [SerializeField] private GameObject panel = null;
     [SerializeField] private TMP_Text resources = null;
     [SerializeField] private TMP_Text objective = null;
+    [SerializeField] private NarrativeManager narrative = null;
 
     private void OnEnable()
     {
@@ -37,7 +38,9 @@ public sealed class CampHUD : MonoBehaviour
         if (!panel.activeSelf)
             return;
 
-        resources.text = $"Day {days.CurrentDay} · {days.TimeOfDay}\nFunding {camp.Funding}  •  Population {camp.Population}\nFood {camp.Food}  •  Medicine {camp.Medicine}\nStability {camp.Stability}%  •  Vaccine {camp.Research}%";
+        string title = narrative != null ? narrative.DayTitle(days.CurrentDay) : null;
+        string day = string.IsNullOrEmpty(title) ? $"Day {days.CurrentDay}" : $"Day {days.CurrentDay} — {title}";
+        resources.text = $"{day} · {days.TimeOfDay}\nFunding {camp.Funding}  •  Population {camp.Population}\nFood {camp.Food}  •  Medicine {camp.Medicine}\nStability {camp.Stability}%  •  Vaccine {camp.Research}%";
         objective.text = days.Objective;
     }
 }

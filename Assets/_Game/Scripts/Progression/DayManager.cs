@@ -16,6 +16,7 @@ public sealed class DayManager : MonoBehaviour
     [SerializeField] private DayNightController lighting = null;
     [SerializeField] private CampManagementUI terminal = null;
     [SerializeField] private CampManager camp = null;
+    [SerializeField] private NarrativeManager narrative = null;
 
     private bool endingShift;
     private int previousProcessed;
@@ -24,7 +25,7 @@ public sealed class DayManager : MonoBehaviour
     public CampTimeOfDay TimeOfDay { get; private set; }
     public bool IsBatchComplete { get; private set; }
     public bool CanEndShift => !endingShift && IsBatchComplete && game.IsActive;
-    public bool ShouldRecommendScanner => game.IsActive && IsBatchComplete && CurrentDay == 2 &&
+    public bool ShouldRecommendScanner => narrative == null && game.IsActive && IsBatchComplete && CurrentDay == 2 &&
         dailyBatches.Length >= 3 && camp != null && !camp.ScannerUnlocked;
     public int TotalProcessed => previousProcessed + survivors.TotalProcessed;
     public int CorrectDecisions => previousCorrect + survivors.CorrectDecisions;

@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_02
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Morgan
+  displayName: Sarah Bennett
   infected: 1
   startingHealth: 100
   temperature: 38.6
   symptoms:
   - region: 3
     symptom: 1
-  dialogue: It happened near the bridge.
+  dialogue: I was helping evacuate the hospital when everything went wrong. If you let me in, I can help your medical team.
+  background: Former hospital nurse

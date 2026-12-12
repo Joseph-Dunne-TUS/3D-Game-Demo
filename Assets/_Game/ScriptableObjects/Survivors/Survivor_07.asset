@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_07
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Avery
+  displayName: Nathan Brooks
   infected: 1
   startingHealth: 100
   temperature: 39.4
   symptoms: []
-  dialogue: I feel warmer than usual.
+  dialogue: I walked here from the northern settlement. Everyone started getting sick, but I feel fine. Please, just let me rest.
+  background: Refugee from the northern settlement

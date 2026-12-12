@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_08
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Cameron
+  displayName: Emily Foster
   infected: 0
   startingHealth: 100
   temperature: 36.8
   symptoms:
   - region: 3
     symptom: 2
-  dialogue: A loose fence wire caught my sleeve.
+  dialogue: I caught my sleeve climbing through a broken window. I didn't stop to look. You can check if you need to.
+  background: University student

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,6 +17,7 @@ public sealed class SupplyCrate : MonoBehaviour, IInteractable
     private string prompt;
 
     public string InteractionPrompt => prompt;
+    public event Action Collected;
 
     private void Awake() => prompt = $"[E] Collect {supplyName}";
 
@@ -41,5 +43,6 @@ public sealed class SupplyCrate : MonoBehaviour, IInteractable
         }
 
         gameObject.SetActive(false);
+        Collected?.Invoke();
     }
 }

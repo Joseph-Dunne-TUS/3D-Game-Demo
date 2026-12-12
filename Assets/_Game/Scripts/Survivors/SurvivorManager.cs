@@ -49,6 +49,7 @@ public sealed class SurvivorManager : MonoBehaviour
     private float nextArrival;
 
     public SurvivorNPC ActiveSurvivor { get; private set; }
+    public SurvivorNPC InspectableSurvivor { get; private set; }
     public Transform SurvivorSpawnPoint => survivorSpawnPoint;
     public int TotalProcessed { get; private set; }
     public int CorrectDecisions { get; private set; }
@@ -130,6 +131,7 @@ public sealed class SurvivorManager : MonoBehaviour
         }
 
         bool canReach = CanReach(ActiveSurvivor);
+        InspectableSurvivor = canReach ? ActiveSurvivor : null;
         inspectionUI.SetInspectionVisible(canReach && player.InteractionEnabled);
         if (!canReach || !player.GameplayInputEnabled)
             return;
@@ -158,6 +160,7 @@ public sealed class SurvivorManager : MonoBehaviour
     private void ProcessSurvivor(SurvivorDecision decision)
     {
         SurvivorNPC survivor = ActiveSurvivor;
+        InspectableSurvivor = null;
         if (!survivor.TryMarkProcessed())
             return;
 

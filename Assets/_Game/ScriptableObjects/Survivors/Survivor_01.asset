@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_01
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Alex
+  displayName: Daniel Mercer
   infected: 0
   startingHealth: 100
   temperature: 36.7
   symptoms: []
-  dialogue: I came from the south road.
+  dialogue: I haven't eaten properly in two days. I heard this place was still taking people in. Please tell me that's true.
+  background: Construction worker

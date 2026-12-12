@@ -20,10 +20,11 @@ public sealed class PlayerInteraction : MonoBehaviour
     private Transform cameraTransform;
     private InputAction interactAction;
     private bool interactionEnabled = true;
+    private int restoredInputFrame = -1;
 
     public bool InteractionEnabled => interactionEnabled;
 
-    public bool GameplayInputEnabled => isActiveAndEnabled && interactionEnabled && Application.isFocused &&
+    public bool GameplayInputEnabled => isActiveAndEnabled && interactionEnabled && restoredInputFrame != Time.frameCount && Application.isFocused &&
         Cursor.lockState == CursorLockMode.Locked;
 
     public Vector3 ViewOrigin => cameraTransform != null ? cameraTransform.position : transform.position;
@@ -57,6 +58,8 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     public void SetInteractionEnabled(bool isEnabled)
     {
+        if (isEnabled && !interactionEnabled)
+            restoredInputFrame = Time.frameCount;
         interactionEnabled = isEnabled;
         if (!isEnabled)
             SetPrompt(null);

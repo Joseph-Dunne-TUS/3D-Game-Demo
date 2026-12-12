@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_03
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Sam
+  displayName: Ethan Cole
   infected: 0
   startingHealth: 100
   temperature: 36.8
   symptoms:
   - region: 2
     symptom: 3
-  dialogue: I slipped climbing the fence.
+  dialogue: My sister was heading towards this camp. I haven't heard from her since. I just need somewhere safe to look for her.
+  background: Searching for his family

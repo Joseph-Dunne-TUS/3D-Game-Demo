@@ -24,12 +24,14 @@ public sealed class SurvivorData : ScriptableObject
     [SerializeField] private float temperature = 36.8f;
     [SerializeField] private RegionalSymptom[] symptoms = Array.Empty<RegionalSymptom>();
     [SerializeField, TextArea] private string dialogue = "";
+    [SerializeField] private string background = "";
 
     public string DisplayName => displayName;
     public bool IsInfected => infected;
     public int StartingHealth => startingHealth;
     public float Temperature => temperature;
     public string Dialogue => dialogue;
+    public string Background => background;
 
     public bool HasSymptom(BodyRegion region, SymptomType symptom)
     {

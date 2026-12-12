@@ -1,7 +1,6 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
@@ -25,14 +24,10 @@ public sealed class CampManagementUI : MonoBehaviour
     [SerializeField] private Button endShift = null;
     [SerializeField] private GameObject interactionHud = null;
 
-    private bool previousMovement;
-    private bool previousLook;
-    private bool previousInteraction;
-    private bool previousCursorLock;
-    private bool previousHudVisible;
+    private readonly GameplayInputPause inputPause = new GameplayInputPause();
 
     public bool IsOpen => panel != null && panel.activeSelf;
-    public bool CanOpen => !IsOpen && game.IsActive && camp.IsOperational;
+    public bool CanOpen => !IsOpen && game.IsActive && camp.IsOperational && interaction.InteractionEnabled;
     public event Action VisibilityChanged;
 
     private void OnEnable()
@@ -60,16 +55,7 @@ public sealed class CampManagementUI : MonoBehaviour
         if (!CanOpen)
             return;
 
-        previousMovement = player.MovementInputEnabled;
-        previousLook = player.CameraInputEnabled;
-        previousInteraction = interaction.InteractionEnabled;
-        previousCursorLock = Cursor.lockState == CursorLockMode.Locked;
-        previousHudVisible = interactionHud.activeSelf;
-        player.SetMovementInputEnabled(false);
-        player.SetCameraInputEnabled(false);
-        interaction.SetInteractionEnabled(false);
-        player.SetCursorCaptured(false);
-        interactionHud.SetActive(false);
+        inputPause.Suspend(player, interaction, interactionHud);
         feedback.text = string.Empty;
         panel.SetActive(true);
         Refresh();
@@ -83,13 +69,7 @@ public sealed class CampManagementUI : MonoBehaviour
 
         panel.SetActive(false);
         if (game.IsActive)
-        {
-            interactionHud.SetActive(previousHudVisible);
-            player.SetMovementInputEnabled(previousMovement);
-            player.SetCameraInputEnabled(previousLook);
-            interaction.SetInteractionEnabled(previousInteraction);
-            player.SetCursorCaptured(previousCursorLock);
-        }
+            inputPause.Resume(player, interaction, interactionHud, false);
 
         VisibilityChanged?.Invoke();
     }
@@ -104,12 +84,6 @@ public sealed class CampManagementUI : MonoBehaviour
     {
         if (IsOpen && !days.TryEndShift())
             feedback.text = "Finish today's inspections before ending the shift.";
-    }
-
-    private void LateUpdate()
-    {
-        if (IsOpen && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
-            Close();
     }
 
     private void Buy(CampPurchase purchase)

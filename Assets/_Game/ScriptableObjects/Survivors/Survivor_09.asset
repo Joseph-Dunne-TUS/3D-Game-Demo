@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 813944aed202df449b27db2a8462a3eb, type: 3}
   m_Name: Survivor_09
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorData
-  displayName: Drew
+  displayName: David Miller
   infected: 0
   startingHealth: 100
   temperature: 37.2
   symptoms:
   - region: 0
     symptom: 4
-  dialogue: I was up all night.
+  dialogue: I haven't slept in nearly three days. My eyes are burning, but I'm not sick. You can check if you need to.
+  background: Former mechanic
