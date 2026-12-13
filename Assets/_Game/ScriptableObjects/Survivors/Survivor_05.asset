@@ -21,3 +21,4 @@ MonoBehaviour:
     symptom: 1
   dialogue: We tried to shelter in the school, but we ran out of supplies. I don't have anywhere else to go.
   background: Schoolteacher
+  visualPrefab: {fileID: 1048033378738853057, guid: 23ba10739682216439256586c7ea0aa1, type: 3}

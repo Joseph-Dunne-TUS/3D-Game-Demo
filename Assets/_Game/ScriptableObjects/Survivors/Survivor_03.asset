@@ -21,3 +21,4 @@ MonoBehaviour:
     symptom: 3
   dialogue: My sister was heading towards this camp. I haven't heard from her since. I just need somewhere safe to look for her.
   background: Searching for his family
+  visualPrefab: {fileID: 4928811653301085121, guid: a5d0ce3e7faf38946a1ccf41ba35a65a, type: 3}

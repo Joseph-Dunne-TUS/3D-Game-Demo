@@ -21,3 +21,4 @@ MonoBehaviour:
     symptom: 2
   dialogue: I used to protect a supply convoy. We were separated when the infected attacked. I'm the only one who made it this far.
   background: Former security officer
+  visualPrefab: {fileID: 1559880252801196363, guid: a0fa08989030221419558beaaae2622e, type: 3}

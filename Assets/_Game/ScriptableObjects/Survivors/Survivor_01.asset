@@ -19,3 +19,4 @@ MonoBehaviour:
   symptoms: []
   dialogue: I haven't eaten properly in two days. I heard this place was still taking people in. Please tell me that's true.
   background: Construction worker
+  visualPrefab: {fileID: 3442526938524894490, guid: 90c7b869ca41b514292670063dff2525, type: 3}

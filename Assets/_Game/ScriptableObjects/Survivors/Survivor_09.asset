@@ -21,3 +21,4 @@ MonoBehaviour:
     symptom: 4
   dialogue: I haven't slept in nearly three days. My eyes are burning, but I'm not sick. You can check if you need to.
   background: Former mechanic
+  visualPrefab: {fileID: 688595360832720445, guid: f4ef6e5dbdc057e458e122a053dcbae8, type: 3}

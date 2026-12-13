@@ -23,3 +23,4 @@ MonoBehaviour:
     symptom: 5
   dialogue: I've been moving between abandoned buildings for days. I thought I would never find another working checkpoint.
   background: Delivery driver
+  visualPrefab: {fileID: 8752084217897670434, guid: d75f7b2f4d303384581412eff79ab728, type: 3}

@@ -25,6 +25,7 @@ public sealed class NarrativeManager : MonoBehaviour
     [SerializeField] private TMP_Text message = null;
     [SerializeField] private AudioSource radioAudio = null;
     [SerializeField] private AudioClip radioCue = null;
+    [SerializeField] private AudioClip radioTexture = null;
 
     private readonly GameplayInputPause inputPause = new GameplayInputPause();
     private readonly Queue<(string Title, string Body, bool DayTwoCompletion)> transmissions = new();
@@ -114,8 +115,11 @@ public sealed class NarrativeManager : MonoBehaviour
             showingScannerRecommendation = next.DayTwoCompletion && !camp.ScannerUnlocked;
             message.text = next.DayTwoCompletion && camp.ScannerUnlocked ? content.ScannerOwnedCompletion : next.Body;
             radioRemaining = content.DisplaySeconds;
-            if (radioAudio != null && radioCue != null)
-                radioAudio.PlayOneShot(radioCue);
+            if (radioAudio != null)
+            {
+                if (radioCue != null) radioAudio.PlayOneShot(radioCue, 0.45f);
+                if (radioTexture != null) radioAudio.PlayOneShot(radioTexture, 0.11f);
+            }
         }
 
         if (radioRemaining > 0f && showingScannerRecommendation && camp.ScannerUnlocked)

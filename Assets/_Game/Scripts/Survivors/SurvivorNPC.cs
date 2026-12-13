@@ -6,9 +6,11 @@ public sealed class SurvivorNPC : MonoBehaviour
 {
     [SerializeField] private ExaminationPoint[] examinationPoints = Array.Empty<ExaminationPoint>();
     [SerializeField] private Transform processingTarget = null;
+    [SerializeField] private Transform fallbackVisual = null;
 
     private static readonly SymptomType[] Symptoms = (SymptomType[])Enum.GetValues(typeof(SymptomType));
     private int examinedRegions;
+    private SurvivorVisualRig currentVisual;
 
     public SurvivorData Profile { get; private set; }
     public int Health { get; private set; }
@@ -18,6 +20,7 @@ public sealed class SurvivorNPC : MonoBehaviour
     public Vector3 ProcessingPosition => processingTarget != null ? processingTarget.position : transform.position;
 
     public event Action ExaminationChanged;
+    public event Action RegionExamined;
 
     public void Initialize(SurvivorData profile)
     {
@@ -26,6 +29,22 @@ public sealed class SurvivorNPC : MonoBehaviour
         IsProcessed = false;
         MeasuredTemperature = null;
         examinedRegions = 0;
+        if (currentVisual != null)
+        {
+            foreach (ExaminationPoint point in examinationPoints)
+                point.AlignTo(null, default, null);
+            currentVisual.gameObject.SetActive(false);
+            Destroy(currentVisual.gameObject);
+        }
+
+        currentVisual = profile != null && profile.VisualPrefab != null
+            ? Instantiate(profile.VisualPrefab, transform, false)
+            : null;
+        if (fallbackVisual != null)
+            fallbackVisual.gameObject.SetActive(currentVisual == null);
+        if (currentVisual != null)
+            currentVisual.Align(examinationPoints);
+
         foreach (ExaminationPoint point in examinationPoints)
             point.RefreshIndicators();
     }
@@ -43,6 +62,7 @@ public sealed class SurvivorNPC : MonoBehaviour
         }
 
         ExaminationChanged?.Invoke();
+        RegionExamined?.Invoke();
     }
 
     public bool IsExamined(BodyRegion region) => (examinedRegions & (1 << (int)region)) != 0;

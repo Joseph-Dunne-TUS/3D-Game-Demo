@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -29,6 +30,7 @@ public sealed class PlayerEquipment : MonoBehaviour
     private readonly HashSet<ButtonControl> heldScanButtons = new HashSet<ButtonControl>();
 
     public bool IsScannerEquipped { get; private set; }
+    public event Action<bool> ScannerToggled;
 
     private void OnEnable()
     {
@@ -80,6 +82,7 @@ public sealed class PlayerEquipment : MonoBehaviour
         {
             IsScannerEquipped = !IsScannerEquipped;
             heldScanButtons.Clear();
+            ScannerToggled?.Invoke(IsScannerEquipped);
         }
 
         if (!visible || displayedOwnership != owned || displayedEquipped != IsScannerEquipped || !ReferenceEquals(displayedSurvivor, active))
@@ -88,7 +91,7 @@ public sealed class PlayerEquipment : MonoBehaviour
             displayedOwnership = owned;
             displayedEquipped = IsScannerEquipped;
             displayedSurvivor = active;
-            scanner.SetVisible(IsScannerEquipped && owned);
+            scanner.SetVisible(IsScannerEquipped && owned, easeOut: visible && owned);
             scannerUI.Show(owned, IsScannerEquipped, active != null ? active.MeasuredTemperature : null);
         }
 

@@ -21,3 +21,4 @@ MonoBehaviour:
     symptom: 2
   dialogue: I caught my sleeve climbing through a broken window. I didn't stop to look. You can check if you need to.
   background: University student
+  visualPrefab: {fileID: 8202030218156999050, guid: b4060a00225d8364f8763fef968ab5cb, type: 3}

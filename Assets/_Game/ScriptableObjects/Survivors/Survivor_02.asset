@@ -21,3 +21,4 @@ MonoBehaviour:
     symptom: 1
   dialogue: I was helping evacuate the hospital when everything went wrong. If you let me in, I can help your medical team.
   background: Former hospital nurse
+  visualPrefab: {fileID: 8602994305635416345, guid: 361f0ccb5ae9a534aa8e2d42c4981b6e, type: 3}

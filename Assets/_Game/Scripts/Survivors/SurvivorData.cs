@@ -25,6 +25,7 @@ public sealed class SurvivorData : ScriptableObject
     [SerializeField] private RegionalSymptom[] symptoms = Array.Empty<RegionalSymptom>();
     [SerializeField, TextArea] private string dialogue = "";
     [SerializeField] private string background = "";
+    [SerializeField] private SurvivorVisualRig visualPrefab = null;
 
     public string DisplayName => displayName;
     public bool IsInfected => infected;
@@ -32,6 +33,7 @@ public sealed class SurvivorData : ScriptableObject
     public float Temperature => temperature;
     public string Dialogue => dialogue;
     public string Background => background;
+    public SurvivorVisualRig VisualPrefab => visualPrefab;
 
     public bool HasSymptom(BodyRegion region, SymptomType symptom)
     {

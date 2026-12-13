@@ -24,6 +24,7 @@ public sealed class PlayerHealth : MonoBehaviour
     public bool GameplayInputEnabled => IsOperational && interaction != null && interaction.GameplayInputEnabled;
     public event Action<int, int> HealthChanged;
     public event Action Died;
+    public event Action MedicineUsed;
     public event Action<string> Feedback;
 
     private bool IsOperational => isActiveAndEnabled && game != null && game.IsActive && IsAlive;
@@ -81,6 +82,7 @@ public sealed class PlayerHealth : MonoBehaviour
 
         int restored = Mathf.Min(Mathf.Max(1, healingAmount), MaximumHealth - CurrentHealth);
         Heal(restored);
+        MedicineUsed?.Invoke();
         Feedback?.Invoke($"Used camp medicine · +{restored} health");
         return true;
     }

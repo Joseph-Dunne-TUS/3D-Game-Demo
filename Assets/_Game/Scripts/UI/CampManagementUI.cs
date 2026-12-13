@@ -29,6 +29,7 @@ public sealed class CampManagementUI : MonoBehaviour
     public bool IsOpen => panel != null && panel.activeSelf;
     public bool CanOpen => !IsOpen && game.IsActive && camp.IsOperational && interaction.InteractionEnabled;
     public event Action VisibilityChanged;
+    public event Action<bool> PurchaseCompleted;
 
     private void OnEnable()
     {
@@ -91,8 +92,9 @@ public sealed class CampManagementUI : MonoBehaviour
         if (!IsOpen || !game.IsActive)
             return;
 
-        camp.TryPurchase(purchase, out string message);
+        bool succeeded = camp.TryPurchase(purchase, out string message);
         feedback.text = message;
+        PurchaseCompleted?.Invoke(succeeded);
     }
 
     private void Refresh()

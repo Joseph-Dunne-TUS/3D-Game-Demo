@@ -17,6 +17,13 @@ public sealed class ExaminationPoint : MonoBehaviour, IInteractable
     [SerializeField] private SymptomIndicator[] indicators = Array.Empty<SymptomIndicator>();
 
     private string prompt;
+    private Transform originalParent;
+    private Vector3 originalPosition;
+    private Quaternion originalRotation;
+    private BoxCollider hitbox;
+    private Vector3 originalSize;
+    private Renderer[] markers;
+    private Vector3[] originalMarkerPositions;
     public BodyRegion Region => region;
     public string InteractionPrompt => prompt;
 
@@ -33,6 +40,30 @@ public sealed class ExaminationPoint : MonoBehaviour, IInteractable
     {
         if (CanInteract(player))
             survivor.Examine(region);
+    }
+
+    internal void AlignTo(Transform anchor, Vector3 size, Vector3[] markerPositions)
+    {
+        if (hitbox == null)
+        {
+            originalParent = transform.parent;
+            originalPosition = transform.localPosition;
+            originalRotation = transform.localRotation;
+            hitbox = GetComponent<BoxCollider>();
+            originalSize = hitbox.size;
+            markers = GetComponentsInChildren<Renderer>(true);
+            originalMarkerPositions = new Vector3[markers.Length];
+            for (int i = 0; i < markers.Length; i++)
+                originalMarkerPositions[i] = markers[i].transform.localPosition;
+        }
+
+        transform.SetParent(anchor != null ? anchor : originalParent, false);
+        transform.SetLocalPositionAndRotation(anchor != null ? Vector3.zero : originalPosition,
+            anchor != null ? Quaternion.identity : originalRotation);
+        hitbox.size = anchor != null ? size : originalSize;
+        bool useFit = anchor != null && markerPositions != null && markerPositions.Length == markers.Length;
+        for (int i = 0; i < markers.Length; i++)
+            markers[i].transform.localPosition = useFit ? markerPositions[i] : originalMarkerPositions[i];
     }
 
     internal void RefreshIndicators()

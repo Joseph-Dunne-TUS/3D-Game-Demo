@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62bfe9e56e46a0b44bf9557ec139eb12, type: 3}
+  m_Name: Border Isolation Sound Library
+  m_EditorClassIdentifier: Assembly-CSharp::AudioLibrary
+  music: {fileID: 953006966943291006, guid: 7f705886aaa88c04098bb0b0eb371ed6, type: 2}
+  ambience: {fileID: 5195937794240422147, guid: 7f705886aaa88c04098bb0b0eb371ed6, type: 2}
+  characters: {fileID: -6845135659134245772, guid: 7f705886aaa88c04098bb0b0eb371ed6, type: 2}
+  gameplay: {fileID: -3621570518072403851, guid: 7f705886aaa88c04098bb0b0eb371ed6, type: 2}
+  ui: {fileID: -8759426512615785085, guid: 7f705886aaa88c04098bb0b0eb371ed6, type: 2}
+  footsteps: {fileID: 8300000, guid: 05332ebb336a76a4b922ac350680f5f8, type: 3}
+  zombieGroan: {fileID: 8300000, guid: ad1964ee17e62744da94ee61b83c8a60, type: 3}
+  zombieAttack: {fileID: 8300000, guid: 430d55dfc1749ef478cb14d307504ade, type: 3}
+  zombieDetection: {fileID: 0}
+  survivorBreathing: {fileID: 0}
+  hurt: {fileID: 8300000, guid: 45db1c1510cee954c95ba1f5898e7a3a, type: 3}
+  heal: {fileID: 8300000, guid: 4613b019d4fd8fd449f84dcff8eeba21, type: 3}
+  lowHealth: {fileID: 0}
+  death: {fileID: 8300000, guid: e87734087566ab94287bf9736c2111b1, type: 3}
+  equip: {fileID: 8300000, guid: ac490583d297ba14bb6ae94c10b1ece9, type: 3}
+  holster: {fileID: 8300000, guid: ac490583d297ba14bb6ae94c10b1ece9, type: 3}
+  scan: {fileID: 8300000, guid: d30e9de761bbc7c4485a64ff2123c690, type: 3}
+  examine: {fileID: 8300000, guid: 431623ea543aa244db7b262acaded122, type: 3}
+  admit: {fileID: 8300000, guid: 813e84b50335d50498b4c76a2cecc606, type: 3}
+  reject: {fileID: 8300000, guid: c19aef82a8df35742a26e2106984e463, type: 3}
+  breach: {fileID: 8300000, guid: 8a6962bcf9c3468498384dfa9d95d2ea, type: 3}
+  terminalClick: {fileID: 8300000, guid: efbd67225e1e1c544bcec4a3c55b3553, type: 3}
+  terminalPurchase: {fileID: 8300000, guid: 785f64219aba6dd4c9e55ba6c226eef0, type: 3}
+  terminalError: {fileID: 8300000, guid: 678b852545e89734abc97db5cb850782, type: 3}
+  supplies: {fileID: 8300000, guid: ac9705a6cd3151245ba739452d7c3fbd, type: 3}
+  street: {fileID: 8300000, guid: 25ee0c9265740a648b3bab9fe5a746b4, type: 3}
+  campWind: {fileID: 0}
+  generator: {fileID: 8300000, guid: c8875301c930ff146871c623cbb5a81d, type: 3}
+  sirens: {fileID: 8300000, guid: ca36d9caf26b38741829332e70e5b12e, type: 3}
+  radio: {fileID: 8300000, guid: 1f1787175f76b6041b86d202662ed698, type: 3}
+  radioStatic: {fileID: 8300000, guid: 4556363548fcbbe40973db9c463d6c97, type: 3}
+  shiftComplete: {fileID: 8300000, guid: b9ecada9eb59c514da33be1a5a9e3a55, type: 3}
+  nextDay: {fileID: 8300000, guid: ffa5336db95de214384b4cf93bd63bf7, type: 3}
+  research: {fileID: 8300000, guid: 088fe8f8892899e4583e208ce21df071, type: 3}
+  victory: {fileID: 8300000, guid: 088fe8f8892899e4583e208ce21df071, type: 3}
+  defeat: {fileID: 0}
+  click: {fileID: 8300000, guid: 431623ea543aa244db7b262acaded122, type: 3}
+  hover: {fileID: 0}
+  menuMusic: {fileID: 8300000, guid: 940b4dea35fd6174383aaa2892546bf4, type: 3}
+  campaignMusic: {fileID: 0}
+  victoryMusic: {fileID: 0}
+  defeatMusic: {fileID: 0}

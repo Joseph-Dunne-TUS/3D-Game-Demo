@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -32,6 +33,8 @@ public sealed class ZombieAI : MonoBehaviour
     private bool suspended;
 
     public Behaviour State { get; private set; }
+    public bool CanAnimate => player != null && player.GameplayInputEnabled;
+    public event Action Attacked;
 
     private void Awake()
     {
@@ -87,7 +90,8 @@ public sealed class ZombieAI : MonoBehaviour
                 if (gameplayTime >= nextBite)
                 {
                     nextBite = gameplayTime + Mathf.Max(0.1f, attackCooldown);
-                    player.TakeDamage(attackDamage);
+                    if (player.TakeDamage(attackDamage))
+                        Attacked?.Invoke();
                 }
                 return;
             }

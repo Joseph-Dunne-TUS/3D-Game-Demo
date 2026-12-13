@@ -19,3 +19,4 @@ MonoBehaviour:
   symptoms: []
   dialogue: I walked here from the northern settlement. Everyone started getting sick, but I feel fine. Please, just let me rest.
   background: Refugee from the northern settlement
+  visualPrefab: {fileID: 2006385115247050357, guid: 8a03f424ba99dad4784a6dc87d3cab95, type: 3}

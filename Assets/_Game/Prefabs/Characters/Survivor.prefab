@@ -1452,6 +1452,7 @@ MonoBehaviour:
   - {fileID: 2169114420277740495}
   - {fileID: 6267649680426498522}
   processingTarget: {fileID: 8316011072254455807}
+  fallbackVisual: {fileID: 703811014893245394}
 --- !u!1 &3936772450257622124
 GameObject:
   m_ObjectHideFlags: 0
