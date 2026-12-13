@@ -11823,7 +11823,7 @@ Transform:
   m_GameObject: {fileID: 363389190}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0000018031075, y: -0.00000015775147, z: -0.08715575, w: 0.9961947}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -2.024, y: 0.24, z: -0.254}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17200,7 +17200,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
+  - {fileID: 2100000, guid: ee5b2a5e647a23d4a9c2b34b3c9f1e88, type: 2}
   - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -17547,8 +17547,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
-  - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
+  - {fileID: 2100000, guid: 5d95a453c8a7ded4188ec526edb9a239, type: 2}
+  - {fileID: 2100000, guid: 0af51b405d5b4e54b834a9e1d51f432f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21492,12 +21492,12 @@ MonoBehaviour:
   breathing: {fileID: 465966299}
   heartbeat: {fileID: 861917237}
   music: {fileID: 2062484240}
-  streetVolume: 0.19
-  protectedStreetMix: 0.65
-  generatorVolume: 0.22
-  windVolume: 0.12
+  streetVolume: 1
+  protectedStreetMix: 1
+  generatorVolume: 0.168
+  windVolume: 1
   musicVolume: 0.12
-  sirenVolume: 0.29
+  sirenVolume: 0.017
   lowHealthThreshold: 30
 --- !u!114 &651011536
 MonoBehaviour:
@@ -23239,7 +23239,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Fictional checkpoint rules\n\nBite marks indicate infection.\nScratches and bruises alone do not indicate infection.\nBloodshot eyes combined with skin discoloration indicate infection.\nA body temperature of 38 \xB0C or higher indicates infection.\nNormal temperature does not override other infection indicators.\nBloodshot eyes alone are inconclusive."
+  m_text: "Checkpoint rules\n\nBite marks indicate infection.\nScratches and bruises alone do not indicate infection.\nBloodshot eyes combined with skin discoloration indicate infection.\nA body temperature of 38 \xB0C or higher indicates infection.\nNormal temperature does not override other infection indicators.\nBloodshot eyes alone are inconclusive."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -24569,7 +24569,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
+  - {fileID: 2100000, guid: fbe70dd1ec6c9d744b1b924473b383b1, type: 2}
   - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -32978,6 +32978,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1317187536}
     m_Modifications:
+    - target: {fileID: 171506050250828892, guid: cc4c472bfce4f59439bf11e59ae04598, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4820100160654556445, guid: cc4c472bfce4f59439bf11e59ae04598, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -49887,7 +49891,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
+  - {fileID: 2100000, guid: e5a4a1bc9fdf661499eae20e13fdf8fc, type: 2}
   - {fileID: 2100000, guid: c876f6c0daafbcc45bb0ea123452a994, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -50488,7 +50492,7 @@ Transform:
   m_GameObject: {fileID: 1640153862}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0000018031075, y: -0.00000015775147, z: -0.08715575, w: 0.9961947}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -2.317, y: -0.019, z: -0.033}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -56910,7 +56914,7 @@ Transform:
   m_GameObject: {fileID: 1926774310}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.171, y: -0.267, z: -1.052}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
